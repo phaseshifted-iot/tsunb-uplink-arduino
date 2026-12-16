@@ -52,7 +52,7 @@ public:
         tft->fillScreen(Colors::BLACK);
         
         tft->setTextSize(3);
-        tft->setTextColor(Colors::CYAN, Colors::BLACK);
+        tft->setTextColor(Colors::ORANGE, Colors::BLACK);
         tft->drawString("TS-UNB Demo", tft->width() / 2, tft->height() / 2 - 20);
         
         tft->setTextSize(2);

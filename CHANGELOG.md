@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.3] - 2026-12-16
 
 ### Removed
-- The mioty logo (`extras/img/mioty-logo-color.png`), the logo bitmap `MIOTY_LOGO` and the colour `MIOTY_RED` in the `advancedTransmitNessoDisplay` example. The logo is a registered trademark of the MIOTY Alliance and this project is not affiliated with it. The idle screen now shows "TS-UNB Demo".
+- The mioty logo (`extras/img/mioty-logo-color.png`), the logo bitmap `MIOTY_LOGO` and the colour `MIOTY_RED` in the `advancedTransmitNessoDisplay` example. The logo is a registered trademark of the MIOTY Alliance and this project is not affiliated with it. The idle screen now shows "TS-UNB Demo" in orange.
 
 ### Changed
 - The repository is now `phaseshifted-iot/tsunb-uplink-arduino`; old URLs redirect. The library will be renamed to `TsUnbUplink` in 0.2.0.
