@@ -1,11 +1,35 @@
 # Changelog
 
-All notable changes to the OpenMioty Arduino library will be documented in this file.
+All notable changes to the TsUnbUplink Arduino library (formerly OpenMioty) will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-16
+
+The library is renamed from `OpenMioty` to `TsUnbUplink`, because "mioty" is a registered trademark and this project is not affiliated with its owners. There is no functional change.
+
+### Changed
+- Library name `TsUnbUplink` in `library.properties`. Library Manager lists it as a new library: uninstall `OpenMioty`, then install `TsUnbUplink`.
+- Main header `src/TsUnbUplink.h` (was `OpenMioty.h`), include guard and version macros `TSUNB_UPLINK_*` (were `OPEN_MIOTY_*`).
+- `Regional::MiotySpec` is now `Regional::TsUnbSpec`.
+- Examples and docs use `node` instead of `miotyNode` and describe the protocol as TS-UNB; mioty® is named only to describe compatibility.
+- `maintainer` points to the GitHub issues of `tsunb-uplink-arduino`.
+
+### Deprecated
+- `#include <OpenMioty.h>` still works and prints a warning; it includes `TsUnbUplink.h` and maps `OPEN_MIOTY_VERSION*`. It will be removed in a later release.
+- `Regional::MiotySpec` remains as a `[[deprecated]]` alias of `TsUnbSpec`.
+
+### Unchanged on purpose
+- The NVS namespace `openmioty` that stores the packet counter. Renaming it would make deployed devices reuse counter values, and base stations would drop their uplinks.
+
+### Added
+- Trademark notice in README and NOTICE; a migration section in the README.
+
+### Fixed
+- NOTICE: duplicated and broken RadioLib block.
 
 ## [0.1.3] - 2026-12-16
 
@@ -84,6 +108,7 @@ Third-Party Modified Version of the Fraunhofer TS-UNB-Lib
 
 For detailed release information, see [GitHub Releases](https://github.com/phaseshifted-iot/tsunb-uplink-arduino/releases).
 
+[0.2.0]: https://github.com/phaseshifted-iot/tsunb-uplink-arduino/releases/tag/v0.2.0
 [0.1.3]: https://github.com/phaseshifted-iot/tsunb-uplink-arduino/releases/tag/v0.1.3
 [0.1.2]: https://github.com/phaseshifted-iot/tsunb-uplink-arduino/releases/tag/v0.1.2
 [0.1.1]: https://github.com/phaseshifted-iot/tsunb-uplink-arduino/releases/tag/v0.1.1

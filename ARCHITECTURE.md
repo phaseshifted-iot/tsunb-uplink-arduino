@@ -1,4 +1,4 @@
-# open-mioty-arduino Library Architecture
+# tsunb-uplink-arduino Library Architecture
 
 ## Overview
 
@@ -128,7 +128,7 @@ template <
     int8_t RESET_PIN,       // From Board Layer
     int8_t BUSY_PIN,        // From Board Layer
     int8_t TX_POWER_DBM,    // From Regional Layer
-    uint32_t FREQ_DEV_HZ,   // mioty standard
+    uint32_t FREQ_DEV_HZ,   // TS-UNB standard
     class RadioBurst_T      // Burst configuration
 >
 class SX1262RadioLib {
@@ -171,8 +171,8 @@ struct US0_Profile {
 
 **User Code:**
 ```cpp
-#include <open-mioty-arduino.h>
-TsUnb::EU1 miotyNode;  // Simple!
+#include <TsUnbUplink.h>
+TsUnb::EU1 node;  // Simple!
 ```
 
 **Behind the Scenes (Template Expansion):**
@@ -220,7 +220,7 @@ using TsUnb_EU1 = TsUnb::SimpleNode<
         Board::RADIO_BUSY,        // 19
         // Regional settings
         Regional::EU1_Profile::MAX_POWER_DBM,  // 14
-        Regional::MiotyParams::FREQ_DEVIATION, // 595
+        Regional::TsUnbSpec::FREQ_DEVIATION, // 595
         TsUnb::RadioBurst<2, 2>
     >,
     false
@@ -297,7 +297,7 @@ using TsUnb_EU1 = TsUnb::SimpleNode<
 
 4. **Add convenience alias in main header:**
    ```cpp
-   // In OpenMioty.h
+   // In TsUnbUplink.h
    namespace TsUnb {
        #ifdef ARDUINO_HOPERFDEVKIT
            using EU1 = TsUnbLib::HopeRFDevKit::TsUnb_EU1;
@@ -340,14 +340,14 @@ node.send(data, len);
 ## File Organization
 
 ```
-open-mioty-arduino/
+tsunb-uplink-arduino/
 ├── src/
-│   ├── OpenMioty.h                    # Main header with convenience aliases
+│   ├── TsUnbUplink.h                    # Main header with convenience aliases
 │   ├── boards/
 │   │   └── esp32/
 │   │       └── nesso-n1/
 │   │           └── NessoN1Board.h  # Duplicate of BoardConfig (legacy)
-│   ├── core/                       # mioty protocol implementation
+│   ├── core/                       # TS-UNB protocol implementation
 │   │   ├── TsUnb/
 │   │   │   ├── SimpleNode.h
 │   │   │   ├── FixedMac.h
@@ -403,7 +403,7 @@ SimpleNode<
         -2,    // RESET from Board
         19,    // BUSY from Board
         14,    // TX_POWER from Regional
-        595,   // FREQ_DEV (mioty standard)
+        595,   // FREQ_DEV (TS-UNB standard)
         RadioBurst<2, 2>
     >
 >

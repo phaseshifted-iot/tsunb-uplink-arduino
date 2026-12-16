@@ -1,5 +1,5 @@
 #######################################
-# Syntax Coloring Map for TS-UNB-Arduino
+# Syntax Coloring Map for TsUnbUplink
 #######################################
 
 #######################################
@@ -44,3 +44,5 @@ IN0_Profile	KEYWORD1
 
 TsUnb_UPG1	LITERAL1
 TsUnb_UPG3	LITERAL1
+
+TsUnbSpec	KEYWORD1

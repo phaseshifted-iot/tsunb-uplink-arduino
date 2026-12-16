@@ -35,13 +35,13 @@ namespace NessoN1 {
 /**
  * @brief Initialize all Nesso N1 hardware in the correct order.
  * 
- * Must be called at the very beginning of setup(), before miotyNode.init().
+ * Must be called at the very beginning of setup(), before node.init().
  * Handles battery, I2C, BSP lazy-init ordering, and radio power-on.
  * 
  * @code
  * void setup() {
  *     TsUnbLib::NessoN1::boardInit();
- *     miotyNode.init();
+ *     node.init();
  *     // ...
  * }
  * @endcode
@@ -69,7 +69,7 @@ inline void boardInit() {
 }
 
 /**
- * @brief Configure mioty node with EUI-64 derived from ESP32 MAC.
+ * @brief Configure TS-UNB node with EUI-64 derived from ESP32 MAC.
  * 
  * Convenience wrapper that reads the hardware EUI-64 (MAC + 00-00, see
  * ESP32::getEui64()) and applies network key, short address, and packet
@@ -77,8 +77,8 @@ inline void boardInit() {
  * (ESP32::loadPacketCounter()), so it continues after a reboot; call
  * ESP32::storePacketCounter(node.getPacketCounter() + 1) before each send().
  * 
- * @tparam Node_T  mioty node type (e.g. TsUnb::EU1)
- * @param node          Reference to the mioty node instance
+ * @tparam Node_T  TS-UNB node type (e.g. TsUnb::EU1)
+ * @param node          Reference to the TS-UNB node instance
  * @param networkKey    16-byte AES network key
  * @param shortAddress  16-bit short address
  * @param packetCounter Minimum start value of the packet counter (used on the

@@ -96,7 +96,7 @@ using Board = BoardConfig;
  * @code
  * TsUnbLib::NessoN1::TsUnb_EU0 node;
  * node.init();
- * uint8_t data[] = "Hello mioty";
+ * uint8_t data[] = "Hello TS-UNB";
  * node.send(data, sizeof(data));
  * @endcode
  */

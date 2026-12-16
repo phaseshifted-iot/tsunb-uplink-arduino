@@ -125,9 +125,9 @@ struct BoardConfig {
      *    - SPI pins (20, 21, 22) are non-default for ESP32 - specified explicitly
      *    - LORA_ENABLE is managed by Arduino BSP - use enableRadioModule()
      * 
-     * 4. CRITICAL: mioty Timing Protection
+     * 4. CRITICAL: TS-UNB Timing Protection
      *    =====================================
-     *    mioty requires <20 ppm timing precision. User code MUST cooperate
+     *    TS-UNB requires <20 ppm timing precision. User code MUST cooperate
      *    to avoid breaking transmissions. Follow these patterns:
      * 
      *    ┌─────────────────────────────────────────────────────────────┐
@@ -135,7 +135,7 @@ struct BoardConfig {
      *    └─────────────────────────────────────────────────────────────┘
      *    ```cpp
      *    // Safe: Check before doing slow work
-     *    if (!miotyNode.Tx.Cpu.isTransmitting()) {
+     *    if (!node.Tx.Cpu.isTransmitting()) {
      *        display.updateStatus(count, true);  // OK when not transmitting
      *        readSensor();                        // OK when not transmitting
      *    }
@@ -164,7 +164,7 @@ struct BoardConfig {
      *        taskQueue.executePending();
      *        
      *        // Transmit (display/tasks freeze during this)
-     *        miotyNode.send(data, len);
+     *        node.send(data, len);
      *        
      *        // Execute any tasks queued during transmission
      *        taskQueue.executePending();
@@ -179,7 +179,7 @@ struct BoardConfig {
      *    ```cpp
      *    // Display operations are FAST and SAFE (no interrupts)
      *    display.showTransmitting();      // BEFORE transmission
-     *    miotyNode.send(data, len);       // Display frozen during TX
+     *    node.send(data, len);       // Display frozen during TX
      *    display.updateStatus(cnt, true); // AFTER transmission
      *    ```
      * 
@@ -187,7 +187,7 @@ struct BoardConfig {
      *    │ DON'T ✗ - Never do slow work in ISRs                       │
      *    └─────────────────────────────────────────────────────────────┘
      *    ```cpp
-     *    // WRONG! This will break mioty timing
+     *    // WRONG! This will break TS-UNB timing
      *    void IRAM_ATTR buttonISR() {
      *        Serial.println("Button");  // ✗ BREAKS TIMING!
      *        readSensor();              // ✗ BREAKS TIMING!
@@ -201,13 +201,13 @@ struct BoardConfig {
      *    ```cpp
      *    // WRONG! Don't check sensor during transmission
      *    void loop() {
-     *        miotyNode.send(data, len);  // Transmission active
+     *        node.send(data, len);  // Transmission active
      *        readSensor();  // ✗ Could still be transmitting!
      *    }
      *    
      *    // CORRECT: Wait for completion
      *    void loop() {
-     *        int16_t result = miotyNode.send(data, len);
+     *        int16_t result = node.send(data, len);
      *        // send() blocks until complete - safe to continue
      *        readSensor();  // ✓ OK now
      *    }

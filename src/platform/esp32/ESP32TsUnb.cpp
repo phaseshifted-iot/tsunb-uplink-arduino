@@ -11,7 +11,7 @@ See LICENSE.md for complete license information
 /**
  * @brief TS-UNB platform implementation for ESP32-C6
  *
- * @authors open-mioty-arduino Contributors
+ * @authors tsunb-uplink-arduino contributors
  * @file ESP32TsUnb.cpp
  */
 

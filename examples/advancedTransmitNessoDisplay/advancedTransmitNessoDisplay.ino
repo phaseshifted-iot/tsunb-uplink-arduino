@@ -1,7 +1,7 @@
 /*
- * Advanced mioty Transmission Example with Display + Battery
+ * Advanced TS-UNB Transmission Example with Display + Battery
  * 
- * Full-featured mioty demo for Arduino Nesso N1:
+ * Full-featured TS-UNB demo for Arduino Nesso N1:
  * - Color TFT display with sending/idle states
  * - Button-triggered and periodic transmission
  * - Battery-powered operation (LiPo)
@@ -10,7 +10,7 @@
  * Press the front button (KEY1) or wait 5 minutes for automatic TX.
  * 
  * Hardware: Arduino Nesso N1 (ESP32-C6 + SX1262 + ST7789 Display)
- * Dependencies: OpenMioty, RadioLib, Arduino_Nesso_N1, M5GFX
+ * Dependencies: TsUnbUplink, RadioLib, Arduino_Nesso_N1, M5GFX
  * 
  * ⚠️ Third-Party Modified Version of the Fraunhofer TS-UNB-Lib
  *    For testing and learning only — NOT production software.
@@ -19,7 +19,7 @@
  * Created: April 2026
  */
 
-#include <OpenMioty.h>
+#include <TsUnbUplink.h>
 #include "Display.h"
 
 // ============================================================================
@@ -39,9 +39,9 @@ const uint32_t PACKET_COUNTER = 25;  // first-boot start value; later restored f
 const unsigned long TX_INTERVAL = 300000;
 
 // Region — uncomment ONE line:
-TsUnb::EU1 miotyNode;   // Europe 868 MHz
-// TsUnb::US0 miotyNode;   // USA 915 MHz
-// TsUnb::IN0 miotyNode;   // India 865 MHz
+TsUnb::EU1 node;   // Europe 868 MHz
+// TsUnb::US0 node;   // USA 915 MHz
+// TsUnb::IN0 node;   // India 865 MHz
 
 // ============================================================================
 // Global state
@@ -61,12 +61,12 @@ void setup() {
   TsUnbLib::NessoN1::boardInit();
 
   Serial.println(F("===================================="));
-  Serial.println(F("  mioty Advanced TX + Display"));
+  Serial.println(F("  TS-UNB Advanced TX + Display"));
   Serial.println(F("===================================="));
 
-  // Initialize mioty radio
-  Serial.print(F("Initializing mioty... "));
-  if (miotyNode.init() < 0) {
+  // Initialize TS-UNB radio
+  Serial.print(F("Initializing radio... "));
+  if (node.init() < 0) {
     Serial.println(F("FAILED!"));
     while (1) { Serial.println(F("ERROR: init failed")); delay(5000); }
   }
@@ -76,13 +76,13 @@ void setup() {
   display.begin();
 
   // Configure network identity
-  TsUnbLib::NessoN1::configureNode(miotyNode, NETWORK_KEY,
+  TsUnbLib::NessoN1::configureNode(node, NETWORK_KEY,
                                    SHORT_ADDRESS, PACKET_COUNTER);
 
   Serial.println(F("Ready to transmit!"));
   Serial.println(F("====================================\n"));
 
-  display.showIdle(miotyNode.getPacketCounter());
+  display.showIdle(node.getPacketCounter());
   lastTxTime = millis();
 }
 
@@ -108,7 +108,7 @@ void loop() {
   }
 
   if (trigger) {
-    uint32_t counter = miotyNode.getPacketCounter();
+    uint32_t counter = node.getPacketCounter();
 
     // Show "Sending" on display, then return to idle before TX starts
     display.showSending(counter);
@@ -116,7 +116,7 @@ void loop() {
     display.showIdle(counter);
 
     // Build payload
-    String msg = "Hello mioty! #" + String(counter);
+    String msg = "Hello TS-UNB! #" + String(counter);
     uint8_t payload[32];
     msg.toCharArray((char*)payload, sizeof(payload));
 
@@ -124,8 +124,8 @@ void loop() {
     TsUnbLib::ESP32::storePacketCounter(counter + 1);
 
     // Transmit (blocks ~1.7 s)
-    Serial.print(F("[mioty] TX #")); Serial.print(counter); Serial.print(F("... "));
-    int16_t result = miotyNode.send(payload, msg.length() + 1);
+    Serial.print(F("[TS-UNB] TX #")); Serial.print(counter); Serial.print(F("... "));
+    int16_t result = node.send(payload, msg.length() + 1);
     if (result == 0) { Serial.println(F("OK")); }
     else { Serial.print(F("err ")); Serial.println(result); }
 

@@ -1,4 +1,4 @@
-# AGENTS.md — OpenMioty Arduino Library
+# AGENTS.md — TsUnbUplink Arduino Library
 
 ## Mandatory Reading Order
 
@@ -16,12 +16,12 @@ Before working on this codebase, read these files in order:
 
 ## Project Identity
 
-**OpenMioty** is an Arduino library that implements mioty® (ETSI TS 103 357 / TS-UNB) — a long-range, low-power LPWAN protocol based on Telegram Splitting Ultra-Narrowband (TS-UNB). It is a third-party modified version of Fraunhofer's TS-UNB-Lib.
+**TsUnbUplink** (formerly OpenMioty) is an Arduino library that implements the uplink of ETSI TS 103 357 (TS-UNB), the long-range, low-power LPWAN standard based on Telegram Splitting Ultra-Narrowband that is used by mioty® networks. The product name never contains "mioty"; docs say "for mioty" or "with mioty" only. It is a third-party modified version of Fraunhofer's TS-UNB-Lib.
 
 | Attribute | Value |
 |-----------|-------|
-| Version | 0.1.1 (experimental) |
-| Protocol | mioty® / ETSI TS 103 357 / TS-UNB |
+| Version | 0.2.0 (experimental) |
+| Protocol | ETSI TS 103 357 / TS-UNB (used by mioty® networks) |
 | Direction | **Uplink only** (no downlink/RX windows yet) |
 | Payload | 20–255 bytes |
 | Range | Up to 15 km (line of sight) |
@@ -48,10 +48,10 @@ SimpleNode<MAC, PHY, TX>          ← High-level API: init(), send()
            └─ ESP32TsUnb / RP2040TsUnb    ← MCU platform: SPI, 20 MHz hardware timer
 ```
 
-The entry point for user code is `OpenMioty.h`, which exposes pre-built type aliases:
+The entry point for user code is `TsUnbUplink.h`, which exposes pre-built type aliases:
 
 ```cpp
-#include <OpenMioty.h>
+#include <TsUnbUplink.h>
 
 TsUnb::EU1 node;   // Arduino Nesso N1, 868 MHz EU dual-channel
 TsUnb::US0 node;   // Arduino Nesso N1, 915 MHz US dual-channel
@@ -64,7 +64,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full layer description, template 
 ## Directory Map
 
 ```
-open-mioty-arduino/
+tsunb-uplink-arduino/
 │
 ├── AGENTS.md                        ← This file (reading order + project structure)
 ├── ARCHITECTURE.md                  ← Layer design, porting guide, template API
@@ -75,7 +75,7 @@ open-mioty-arduino/
 ├── keywords.txt                     ← Arduino IDE syntax highlighting
 │
 ├── src/
-│   ├── OpenMioty.h                  ← Single include for users; exposes TsUnb namespace
+│   ├── TsUnbUplink.h                  ← Single include for users; exposes TsUnb namespace
 │   │
 │   ├── core/
 │   │   ├── Encryption/
@@ -162,24 +162,24 @@ The SX1262 radio and the ST7789 display share the same SPI bus (SCK=GPIO20, MISO
 ## Quick Usage Reference
 
 ```cpp
-#include <OpenMioty.h>
+#include <TsUnbUplink.h>
 
 // 1. Pick your region (TsUnb::EU0, EU1, EU2, US0, IN0)
-TsUnb::EU1 miotyNode;
+TsUnb::EU1 node;
 
 const uint8_t networkKey[16] = { 0x01, 0x02, ... };
 const uint8_t eui64[8]       = { 0xDE, 0xAD, ... };
 
 void setup() {
-    miotyNode.init();
-    miotyNode.setNetworkKey(networkKey);
-    miotyNode.setEUI64(eui64);
-    miotyNode.setShortAddress(0x1234);
+    node.init();
+    node.setNetworkKey(networkKey);
+    node.setEUI64(eui64);
+    node.setShortAddress(0x1234);
 }
 
 void loop() {
     uint8_t data[] = { 0xAA, 0xBB, 0xCC };
-    miotyNode.send(data, sizeof(data));  // Blocks ~1.7 s
+    node.send(data, sizeof(data));  // Blocks ~1.7 s
     delay(60000);
 }
 ```

@@ -12,26 +12,16 @@ This project includes or depends on third-party software components.
 
 **Source:** https://github.com/mioty-iot
 
-**Modified:** This is a third-party modified version adapted for ESP32-C6 platform (January 2026).
+**Modified:** This is a third-party modified version adapted for ESP32-C6 platform (January 2026). Renamed from OpenMioty to TsUnbUplink (December 2026).
 
 **Used in:**
-- Core MIOTY protocol implementation (`src/core/TsUnb/`)
+- Core TS-UNB protocol implementation (`src/core/TsUnb/`)
 - AES-128 encryption (`src/core/Encryption/`)
 - Utility functions (`src/core/Utils/`)
 
 ---
 
-## 2. RadioLib
-
-**Copyright:** (c) 2018 Jan Gromeš
-
-**License:** MIT License (see LICENSE-RADIOLIB.md)
-
-**Repository:** https://github.com/jgromes/RadioLib
-
-**Used For:** SX1262 radio transceiver driver functionality
-
-**IRadioLib
+## RadioLib
 
 **Copyright:** (c) 2018 Jan Gromeš
 
@@ -42,10 +32,9 @@ See [extras/licenses/LICENSE-RADIOLIB.md](extras/licenses/LICENSE-RADIOLIB.md)
 
 **Used for:** SX1262 radio transceiver driver
 
-**Used For:** ESP32-C6 platform support, SPI, GPIO, Timer functionality
-
 ---
-ESP32 Arduino Core
+
+## ESP32 Arduino Core
 
 **Copyright:** Espressif Systems
 
@@ -64,3 +53,9 @@ Thanks to:
 - **Jan Gromeš** for RadioLib
 - **Espressif Systems** for ESP32 platform support
 - The open-source community
+
+---
+
+## Trademarks
+
+mioty® is a registered trademark of Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.; the mioty logo is a registered trademark of MIOTY Alliance e.V. This project is not affiliated with, endorsed by or certified by Fraunhofer, the MIOTY Alliance or Sisvel. "mioty" is used only to describe compatibility.

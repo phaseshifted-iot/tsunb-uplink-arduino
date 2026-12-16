@@ -50,12 +50,12 @@ ks-contracts@iis.fraunhofer.de
 This software is for **educational and testing purposes only**. For commercial use or production deployment:
 
 ### Patent Licensing
-MIOTY implementations require patent licenses:  
+TS-UNB (mioty®) implementations require patent licenses:  
 **Sisvel International S.A.**  
 https://www.sisvel.com/licensing-programs/wireless-communications/mioty/license-terms
 
-### Production-Ready MIOTY Software
-Production-grade MIOTY software can be licensed from:
+### Production-Ready TS-UNB (mioty®) Software
+Production-grade TS-UNB software can be licensed from:
 
 **Fraunhofer IIS**  
 https://www.iis.fraunhofer.de/en/ff/lv/lok/tech/mioty.html  
@@ -63,7 +63,7 @@ https://www.iis.fraunhofer.de/en/ff/lv/lok/tech/mioty.html
 
 **Stackforce GmbH**  
 https://stackforce.com/en/products/protocol-stacks/mioty  
-(Commercial MIOTY protocol stack solutions)
+(commercial mioty® protocol stacks)
 
 ### Technical Support
 Technical support is **not available** for this open-source project. For supported solutions, contact Fraunhofer IIS or Stackforce.

@@ -11,7 +11,7 @@ See LICENSE.md for complete license information
 /**
  * @brief Utility functions for ESP32 platform
  *
- * @authors open-mioty-arduino Contributors
+ * @authors tsunb-uplink-arduino contributors
  * @file ESP32Utils.h
  */
 
@@ -49,14 +49,20 @@ inline void getEui64(uint8_t* eui64) {
     esp_read_mac(eui64, ESP_MAC_WIFI_STA);  // writes bytes 0-5 only
 }
 
-/** @brief NVS namespace and key used for the persistent packet counter */
+/**
+ * @brief NVS namespace and key used for the persistent packet counter
+ *
+ * The namespace keeps its pre-0.2.0 value on purpose: renaming it would make
+ * every deployed device lose its stored counter and reuse counter values
+ * under the same key, and base stations would drop its uplinks.
+ */
 static constexpr const char* PACKET_COUNTER_NVS_NAMESPACE = "openmioty";
 static constexpr const char* PACKET_COUNTER_NVS_KEY = "pktcnt";
 
 /**
  * @brief Restore the packet counter from non-volatile storage (NVS)
  *
- * A mioty packet counter must never be reused under the same network key
+ * A TS-UNB packet counter must never be reused under the same network key
  * (it is part of the AES-CTR IV), and service centers drop uplinks whose
  * counter is not higher than the last one received. Use this at boot
  * instead of a fixed start value.
@@ -240,17 +246,17 @@ inline uint32_t rfm69ToSx1262Frequency(uint32_t rfm69_register) {
 }
 
 /**
- * @brief Simple deferred task queue for mioty-aware cooperative scheduling
+ * @brief Simple deferred task queue for TS-UNB-aware cooperative scheduling
  * 
  * This queue allows interrupt handlers and user code to defer work until
- * after mioty transmission completes. This is CRITICAL because mioty requires
+ * after TS-UNB transmission completes. This is CRITICAL because TS-UNB requires
  * <20 ppm timing precision - any interruption can break transmission.
  * 
  * Usage Pattern:
  * ```cpp
  * // Global queue instance
  * TsUnbLib::ESP32::DeferredTaskQueue taskQueue;
- * TsUnbLib::NessoN1::TsUnb_EU1 miotyNode;
+ * TsUnbLib::NessoN1::TsUnb_EU1 node;
  * 
  * // Button ISR - defer work instead of doing it immediately
  * void IRAM_ATTR buttonISR() {
@@ -265,12 +271,12 @@ inline uint32_t rfm69ToSx1262Frequency(uint32_t rfm69_register) {
  * 
  * void loop() {
  *     // Check if we can execute deferred tasks
- *     if (!miotyNode.Tx.Cpu.isTransmitting()) {
+ *     if (!node.Tx.Cpu.isTransmitting()) {
  *         taskQueue.executePending();
  *     }
  *     
  *     // Transmit
- *     miotyNode.send(data, len);
+ *     node.send(data, len);
  *     
  *     // Execute any tasks queued during transmission
  *     taskQueue.executePending();
