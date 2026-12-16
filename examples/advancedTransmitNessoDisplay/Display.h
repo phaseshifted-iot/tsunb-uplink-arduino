@@ -1,7 +1,7 @@
 /*
  * Display Library for Arduino Nesso N1
  * 
- * Two-state display for the mioty demo: idle screen and sending screen.
+ * Two-state display for the TS-UNB demo: idle screen and sending screen.
  * The display and SX1262 radio share a single SPI bus (SPI2/FSPI) with
  * separate chip-select pins (LCD_CS=GPIO17, LORA_CS=GPIO23).
  * 
@@ -11,7 +11,7 @@
  * Hardware: Arduino Nesso N1 (ESP32-C6 + ST7789 TFT)
  * Dependencies: M5GFX, Arduino_Nesso_N1
  * 
- * Part of the open-mioty-arduino library
+ * Part of the tsunb-uplink-arduino examples
  * For educational and demonstration purposes only
  */
 
@@ -41,7 +41,7 @@ public:
     }
     
     /**
-     * @brief Idle screen: "mioty Demo" + counter value
+     * @brief Idle screen: "TS-UNB Demo" + counter value
      * 
      * Call AFTER send() returns (or at end of setup) to show the
      * resting state. Always call ensureDeselected() after this.
@@ -52,8 +52,8 @@ public:
         tft->fillScreen(Colors::BLACK);
         
         tft->setTextSize(3);
-        tft->setTextColor(Colors::MIOTY_RED, Colors::BLACK);
-        tft->drawString("mioty Demo", tft->width() / 2, tft->height() / 2 - 20);
+        tft->setTextColor(Colors::CYAN, Colors::BLACK);
+        tft->drawString("TS-UNB Demo", tft->width() / 2, tft->height() / 2 - 20);
         
         tft->setTextSize(2);
         tft->setTextColor(Colors::WHITE, Colors::BLACK);
