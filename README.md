@@ -142,7 +142,7 @@ void loop() {
 | Board | MCU | Radio | Status |
 |-------|-----|-------|--------|
 | [Arduino Nesso N1](https://store.arduino.cc/products/nesso-n1) | ESP32-C6 | SX1262 | ⚠️ Experimental |
-| [Demo Kit](https://github.com/phaseshifted-iot/mioty-demokit) | RP2040 | RFM69 | Untested |
+| [Demo Kit](https://github.com/phaseshifted-iot/tsunb-demokit) | RP2040 | RFM69 | Untested |
 
 **Status**: Successfully transmitting on Arduino Nesso N1. RF parameters validated for basic operation.
 
