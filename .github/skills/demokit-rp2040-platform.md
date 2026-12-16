@@ -1,9 +1,9 @@
 # Skill: phaseshifted Open-Source Demokit (RP2040 + RFM69HW)
 
-**Scope:** Hardware and software knowledge specific to the phaseshifted open-source mioty demokit — a custom breakout PCB for the Raspberry Pi Pico with a HopeRF RFM69(H)CW radio module.
+**Scope:** Hardware and software knowledge specific to the phaseshifted open-source RP2040 demokit (for mioty® networks) — a custom breakout PCB for the Raspberry Pi Pico with a HopeRF RFM69(H)CW radio module.
 
 **Use this skill when:**
-- Porting OpenMioty to the demokit / RP2040 platform
+- Porting TsUnbUplink to the demokit / RP2040 platform
 - Implementing `src/platform/rp2040/` or `src/drivers/Rfm69hw.h`
 - Ordering or assembling the demokit hardware
 - Debugging hardware connections on the demokit
@@ -51,7 +51,7 @@ This is the complete pinout from the demokit hardware design:
 
 ## 3. RFM69HW Radio Module
 
-The HopeRF RFM69HW (high-power variant) is an FSK/OOK sub-GHz transceiver. Key characteristics relevant to mioty:
+The HopeRF RFM69HW (high-power variant) is an FSK/OOK sub-GHz transceiver. Key characteristics relevant to TS-UNB:
 
 | Parameter | Value |
 |-----------|-------|
@@ -59,7 +59,7 @@ The HopeRF RFM69HW (high-power variant) is an FSK/OOK sub-GHz transceiver. Key c
 | TX power range | −18 dBm to +20 dBm (PA_BOOST) |
 | Frequency range | 433 / 868 / 915 MHz (band-specific variants) |
 | SPI clock max | 10 MHz |
-| Modulation | FSK (required for mioty TS-UNB) |
+| Modulation | FSK (required for TS-UNB) |
 | Symbol rate register step | Fxosc / BitRate register value |
 
 ### Frequency Register Calculation
@@ -77,7 +77,7 @@ This matches the `RFM69_FREQ_STEP_HZ = 61.03515625f` constant already defined in
 
 ---
 
-## 4. Implementation Status in OpenMioty
+## 4. Implementation Status in TsUnbUplink
 
 **The RP2040/demokit platform is a skeleton — it is not functional yet.**
 
@@ -139,7 +139,7 @@ The driver must match the interface of [SX1262RadioLib.h](../../src/drivers/SX12
 ```cpp
 // Incomplete methods in src/drivers/Rfm69hw.h that need implementing:
 
-// 1. init() — Configure RFM69HW for mioty FSK
+// 1. init() — Configure RFM69HW for TS-UNB FSK
 //    - Set bit rate: 2.380371 kbps (Fxosc / BitRate_reg)
 //    - Set frequency deviation: 600 Hz (hardware minimum)
 //    - Disable CRC, sync word, DC-free encoding
@@ -160,7 +160,7 @@ The driver must match the interface of [SX1262RadioLib.h](../../src/drivers/SX12
 
 ### Step 4: Templates and Type Aliases
 
-After the above are complete, create `src/platform/rp2040/opensource-demokit-phaseshifted/Templates.h` and add `TsUnb::EU1`, `TsUnb::US0`, etc. aliased to the demokit backend. Then expose them from `OpenMioty.h` under a separate namespace or conditional compile guard (e.g., `#ifdef ARDUINO_ARCH_RP2040`).
+After the above are complete, create `src/platform/rp2040/opensource-demokit-phaseshifted/Templates.h` and add `TsUnb::EU1`, `TsUnb::US0`, etc. aliased to the demokit backend. Then expose them from `TsUnbUplink.h` under a separate namespace or conditional compile guard (e.g., `#ifdef ARDUINO_ARCH_RP2040`).
 
 ---
 
@@ -173,7 +173,7 @@ Before implementing from scratch, study these existing implementations that use 
 | TS-UNB-Lib-Pico | https://github.com/mioty-iot/TS-UNB-Lib-Pico | Official Fraunhofer TS-UNB library for Pico — RP2040 timer, SPI, and RFM69HW burst TX loop |
 | mioty-pico-endpoint | https://github.com/phaseshifted-iot/mioty-pico-endpoint | This demokit in action with the TS-UNB-Lib-Pico |
 
-The TS-UNB-Lib-Pico is the primary reference. Study its timer implementation and RFM69 FSK configuration before writing the OpenMioty RP2040 platform layer.
+The TS-UNB-Lib-Pico is the primary reference. Study its timer implementation and RFM69 FSK configuration before writing the TsUnbUplink RP2040 platform layer.
 
 ---
 

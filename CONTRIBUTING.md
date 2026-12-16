@@ -1,6 +1,6 @@
-# Contributing to OpenMioty
+# Contributing to TsUnbUplink
 
-Thank you for your interest in contributing to OpenMioty! This document provides guidelines for contributing to the project.
+Thank you for your interest in contributing to TsUnbUplink! This document provides guidelines for contributing to the project.
 
 ## 📋 Table of Contents
 
@@ -29,7 +29,7 @@ Before creating bug reports, please check existing issues to avoid duplicates.
 - Code snippets or examples demonstrating the issue
 - Serial output or error messages
 
-**Create a bug report:** [New Issue](https://github.com/phaseshifted-iot/open-mioty-arduino/issues/new)
+**Create a bug report:** [New Issue](https://github.com/phaseshifted-iot/tsunb-uplink-arduino/issues/new)
 
 ### Suggesting Enhancements
 
@@ -47,7 +47,7 @@ We welcome contributions in these areas:
    - See ARCHITECTURE.md for porting guide
 
 2. **Radio Drivers**
-   - RFM69HW, CC1101, or other mioty-compatible chips
+   - RFM69HW, CC1101, or other TS-UNB-capable chips
    - Must follow existing driver interface
 
 3. **Board Configurations**
@@ -79,8 +79,8 @@ We welcome contributions in these areas:
 1. **Fork the repository**
    ```bash
    # Click "Fork" on GitHub, then:
-   git clone https://github.com/YOUR-USERNAME/open-mioty-arduino.git
-   cd open-mioty-arduino
+   git clone https://github.com/YOUR-USERNAME/tsunb-uplink-arduino.git
+   cd tsunb-uplink-arduino
    ```
 
 2. **Create a feature branch**
@@ -155,7 +155,7 @@ int16_t myFunction(uint8_t paramName) {
 - **Production code**: NO verbose Serial.print statements
 - **Errors only**: Log critical failures
 - **Examples**: User-facing logging is OK
-- **Optional debug**: Use `#ifdef OPENMIOTY_DEBUG` if needed
+- **Optional debug**: Use `#ifdef TSUNB_UPLINK_DEBUG` if needed
 
 ### Testing
 
@@ -198,9 +198,9 @@ int16_t myFunction(uint8_t paramName) {
 ## File Structure
 
 ```
-open-mioty-arduino/
+tsunb-uplink-arduino/
 ├── src/
-│   ├── OpenMioty.h          # Main header
+│   ├── TsUnbUplink.h          # Main header
 │   ├── core/                # Fraunhofer TS-UNB protocol (do not modify)
 │   ├── drivers/             # Radio chip drivers
 │   ├── platform/            # MCU-specific code
@@ -233,4 +233,4 @@ Contributors will be acknowledged in:
 - Git commit history
 - GitHub contributors page
 
-Thank you for helping improve OpenMioty! 🎉
+Thank you for helping improve TsUnbUplink! 🎉

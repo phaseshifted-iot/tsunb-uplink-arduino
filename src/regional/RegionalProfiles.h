@@ -9,9 +9,9 @@ See LICENSE.md for complete license information
 ----------------------------------------------------------------------------- */
 
 /**
- * @brief Regional frequency profiles and mioty parameters
+ * @brief Regional frequency profiles and TS-UNB parameters
  *
- * Based on MIOTY Regional Radio Profiles v1.1.4
+ * Based on the mioty® Regional Radio Profiles v1.1.4
  * Frequencies are CENTER FREQUENCIES of 100 kHz channels
  *
  * @file RegionalProfiles.h
@@ -26,16 +26,16 @@ namespace TsUnbLib {
 namespace Regional {
 
 // ============================================================================
-// MIOTY SPECIFICATION - ETSI TS 103 357
+// TS-UNB SPECIFICATION - ETSI TS 103 357
 // ============================================================================
 
 /**
- * @brief Core mioty parameters from ETSI TS 103 357 specification
+ * @brief Core TS-UNB parameters from the ETSI TS 103 357 specification
  * 
  * These are the fundamental parameters that ALL implementations must use.
  * Platform and driver layers derive their values from these constants.
  */
-struct MiotySpec {
+struct TsUnbSpec {
     // Physical layer parameters (Section 6.4)
     static constexpr float    SYMBOL_RATE_HZ = 2380.371f;     // symbols/second (exact)
     static constexpr float    BIT_RATE_KBPS = 2.380371f;      // kbps (for FSK modems)
@@ -72,6 +72,9 @@ struct MiotySpec {
     }
 };
 
+/// @deprecated Renamed to TsUnbSpec in 0.2.0. Will be removed in a later release.
+using MiotySpec [[deprecated("use TsUnbSpec")]] = TsUnbSpec;
+
 // ============================================================================
 // EUROPE (EU) - ETSI EN 300 220
 // ============================================================================
@@ -90,14 +93,14 @@ struct EU0_Profile {
     static constexpr uint32_t FREQ_CH_B_HZ = 868180000;  // Same as A (single channel)
     
     // RFM69 register units (for Phy template compatibility)
-    static constexpr uint32_t FREQ_CH_A_REG = MiotySpec::toRFM69Reg(FREQ_CH_A_HZ);
-    static constexpr uint32_t FREQ_CH_B_REG = MiotySpec::toRFM69Reg(FREQ_CH_B_HZ);
+    static constexpr uint32_t FREQ_CH_A_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_A_HZ);
+    static constexpr uint32_t FREQ_CH_B_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_B_HZ);
     
-    // mioty parameters (from MiotySpec)
-    static constexpr float    SYMBOL_RATE_HZ = MiotySpec::SYMBOL_RATE_HZ;
-    static constexpr float    BIT_RATE_KBPS = MiotySpec::BIT_RATE_KBPS;
-    static constexpr float    CARRIER_SPACING_HZ = MiotySpec::CARRIER_SPACING_HZ;
-    static constexpr float    FREQ_DEVIATION_HZ = MiotySpec::FREQ_DEVIATION_HZ;
+    // TS-UNB parameters (from TsUnbSpec)
+    static constexpr float    SYMBOL_RATE_HZ = TsUnbSpec::SYMBOL_RATE_HZ;
+    static constexpr float    BIT_RATE_KBPS = TsUnbSpec::BIT_RATE_KBPS;
+    static constexpr float    CARRIER_SPACING_HZ = TsUnbSpec::CARRIER_SPACING_HZ;
+    static constexpr float    FREQ_DEVIATION_HZ = TsUnbSpec::FREQ_DEVIATION_HZ;
     
     // Regional regulatory limits
     static constexpr int8_t   MAX_POWER_DBM = 14;        // ETSI EN 300 220
@@ -105,8 +108,8 @@ struct EU0_Profile {
     static constexpr const char* NAME = "EU0";
     
     // TSMA mode constants (standard mode)
-    static constexpr uint32_t B_c_REG = MiotySpec::B_c_RFM69;
-    static constexpr uint32_t B_c0_REG = MiotySpec::B_c0_RFM69;
+    static constexpr uint32_t B_c_REG = TsUnbSpec::B_c_RFM69;
+    static constexpr uint32_t B_c0_REG = TsUnbSpec::B_c0_RFM69;
 };
 
 /**
@@ -124,14 +127,14 @@ struct EU1_Profile {
     static constexpr uint32_t FREQ_CH_B_HZ = 868080000;  // 868.080 MHz
     
     // RFM69 register units (for Phy template compatibility)
-    static constexpr uint32_t FREQ_CH_A_REG = MiotySpec::toRFM69Reg(FREQ_CH_A_HZ);
-    static constexpr uint32_t FREQ_CH_B_REG = MiotySpec::toRFM69Reg(FREQ_CH_B_HZ);
+    static constexpr uint32_t FREQ_CH_A_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_A_HZ);
+    static constexpr uint32_t FREQ_CH_B_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_B_HZ);
     
-    // mioty parameters (from MiotySpec)
-    static constexpr float    SYMBOL_RATE_HZ = MiotySpec::SYMBOL_RATE_HZ;
-    static constexpr float    BIT_RATE_KBPS = MiotySpec::BIT_RATE_KBPS;
-    static constexpr float    CARRIER_SPACING_HZ = MiotySpec::CARRIER_SPACING_HZ;
-    static constexpr float    FREQ_DEVIATION_HZ = MiotySpec::FREQ_DEVIATION_HZ;
+    // TS-UNB parameters (from TsUnbSpec)
+    static constexpr float    SYMBOL_RATE_HZ = TsUnbSpec::SYMBOL_RATE_HZ;
+    static constexpr float    BIT_RATE_KBPS = TsUnbSpec::BIT_RATE_KBPS;
+    static constexpr float    CARRIER_SPACING_HZ = TsUnbSpec::CARRIER_SPACING_HZ;
+    static constexpr float    FREQ_DEVIATION_HZ = TsUnbSpec::FREQ_DEVIATION_HZ;
     
     // Regional regulatory limits
     static constexpr int8_t   MAX_POWER_DBM = 14;        // ETSI EN 300 220
@@ -139,8 +142,8 @@ struct EU1_Profile {
     static constexpr const char* NAME = "EU1";
     
     // TSMA mode constants (standard mode)
-    static constexpr uint32_t B_c_REG = MiotySpec::B_c_RFM69;
-    static constexpr uint32_t B_c0_REG = MiotySpec::B_c0_RFM69;
+    static constexpr uint32_t B_c_REG = TsUnbSpec::B_c_RFM69;
+    static constexpr uint32_t B_c0_REG = TsUnbSpec::B_c0_RFM69;
     
     // Carrier offset conversion from RFM69 register units to Hz
     static constexpr double carrierOffsetFromReg(int32_t offsetReg) {
@@ -163,14 +166,14 @@ struct EU2_Profile {
     static constexpr uint32_t FREQ_CH_B_HZ = 866825000;  // 866.825 MHz
     
     // RFM69 register units (for Phy template compatibility)
-    static constexpr uint32_t FREQ_CH_A_REG = MiotySpec::toRFM69Reg(FREQ_CH_A_HZ);
-    static constexpr uint32_t FREQ_CH_B_REG = MiotySpec::toRFM69Reg(FREQ_CH_B_HZ);
+    static constexpr uint32_t FREQ_CH_A_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_A_HZ);
+    static constexpr uint32_t FREQ_CH_B_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_B_HZ);
     
     // EU2 uses wider carrier spacing (special mode)
-    static constexpr float    SYMBOL_RATE_HZ = MiotySpec::SYMBOL_RATE_HZ;
-    static constexpr float    BIT_RATE_KBPS = MiotySpec::BIT_RATE_KBPS;
+    static constexpr float    SYMBOL_RATE_HZ = TsUnbSpec::SYMBOL_RATE_HZ;
+    static constexpr float    BIT_RATE_KBPS = TsUnbSpec::BIT_RATE_KBPS;
     static constexpr float    CARRIER_SPACING_HZ = 28600.0f;  // 28.6 kHz (wider)
-    static constexpr float    FREQ_DEVIATION_HZ = MiotySpec::FREQ_DEVIATION_HZ;
+    static constexpr float    FREQ_DEVIATION_HZ = TsUnbSpec::FREQ_DEVIATION_HZ;
     
     // Regional regulatory limits
     static constexpr int8_t   MAX_POWER_DBM = 14;        // ETSI EN 300 220
@@ -178,8 +181,8 @@ struct EU2_Profile {
     static constexpr const char* NAME = "EU2";
     
     // TSMA mode constants (wide mode)
-    static constexpr uint32_t B_c_REG = MiotySpec::B_c_WIDE_RFM69;
-    static constexpr uint32_t B_c0_REG = MiotySpec::B_c0_WIDE_RFM69;
+    static constexpr uint32_t B_c_REG = TsUnbSpec::B_c_WIDE_RFM69;
+    static constexpr uint32_t B_c0_REG = TsUnbSpec::B_c0_WIDE_RFM69;
     
     // Carrier offset conversion from RFM69 register units to Hz
     static constexpr double carrierOffsetFromReg(int32_t offsetReg) {
@@ -207,14 +210,14 @@ struct US0_Profile {
     static constexpr uint32_t FREQ_CH_B_HZ = 915600000;  // 915.600 MHz
     
     // RFM69 register units (for Phy template compatibility)
-    static constexpr uint32_t FREQ_CH_A_REG = MiotySpec::toRFM69Reg(FREQ_CH_A_HZ);
-    static constexpr uint32_t FREQ_CH_B_REG = MiotySpec::toRFM69Reg(FREQ_CH_B_HZ);
+    static constexpr uint32_t FREQ_CH_A_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_A_HZ);
+    static constexpr uint32_t FREQ_CH_B_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_B_HZ);
     
     // US0 uses wider carrier spacing (wide TSMA mode)
-    static constexpr float    SYMBOL_RATE_HZ = MiotySpec::SYMBOL_RATE_HZ;
-    static constexpr float    BIT_RATE_KBPS = MiotySpec::BIT_RATE_KBPS;
+    static constexpr float    SYMBOL_RATE_HZ = TsUnbSpec::SYMBOL_RATE_HZ;
+    static constexpr float    BIT_RATE_KBPS = TsUnbSpec::BIT_RATE_KBPS;
     static constexpr float    CARRIER_SPACING_HZ = 28600.0f;  // 28.6 kHz (wider)
-    static constexpr float    FREQ_DEVIATION_HZ = MiotySpec::FREQ_DEVIATION_HZ;
+    static constexpr float    FREQ_DEVIATION_HZ = TsUnbSpec::FREQ_DEVIATION_HZ;
     
     // Regional regulatory limits
     static constexpr int8_t   MAX_POWER_DBM = 22;        // SX1262 max
@@ -222,8 +225,8 @@ struct US0_Profile {
     static constexpr const char* NAME = "US0";
     
     // TSMA mode constants (wide mode)
-    static constexpr uint32_t B_c_REG = MiotySpec::B_c_WIDE_RFM69;
-    static constexpr uint32_t B_c0_REG = MiotySpec::B_c0_WIDE_RFM69;
+    static constexpr uint32_t B_c_REG = TsUnbSpec::B_c_WIDE_RFM69;
+    static constexpr uint32_t B_c0_REG = TsUnbSpec::B_c0_WIDE_RFM69;
     
     // Carrier offset conversion from RFM69 register units to Hz
     static constexpr double carrierOffsetFromReg(int32_t offsetReg) {
@@ -250,14 +253,14 @@ struct IN0_Profile {
     static constexpr uint32_t FREQ_CH_B_HZ = 866775000;  // 866.775 MHz
     
     // RFM69 register units (for Phy template compatibility)
-    static constexpr uint32_t FREQ_CH_A_REG = MiotySpec::toRFM69Reg(FREQ_CH_A_HZ);
-    static constexpr uint32_t FREQ_CH_B_REG = MiotySpec::toRFM69Reg(FREQ_CH_B_HZ);
+    static constexpr uint32_t FREQ_CH_A_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_A_HZ);
+    static constexpr uint32_t FREQ_CH_B_REG = TsUnbSpec::toRFM69Reg(FREQ_CH_B_HZ);
     
-    // mioty parameters (from MiotySpec)
-    static constexpr float    SYMBOL_RATE_HZ = MiotySpec::SYMBOL_RATE_HZ;
-    static constexpr float    BIT_RATE_KBPS = MiotySpec::BIT_RATE_KBPS;
-    static constexpr float    CARRIER_SPACING_HZ = MiotySpec::CARRIER_SPACING_HZ;
-    static constexpr float    FREQ_DEVIATION_HZ = MiotySpec::FREQ_DEVIATION_HZ;
+    // TS-UNB parameters (from TsUnbSpec)
+    static constexpr float    SYMBOL_RATE_HZ = TsUnbSpec::SYMBOL_RATE_HZ;
+    static constexpr float    BIT_RATE_KBPS = TsUnbSpec::BIT_RATE_KBPS;
+    static constexpr float    CARRIER_SPACING_HZ = TsUnbSpec::CARRIER_SPACING_HZ;
+    static constexpr float    FREQ_DEVIATION_HZ = TsUnbSpec::FREQ_DEVIATION_HZ;
     
     // Regional regulatory limits
     static constexpr int8_t   MAX_POWER_DBM = 22;        // SX1262 max
@@ -265,8 +268,8 @@ struct IN0_Profile {
     static constexpr const char* NAME = "IN0";
     
     // TSMA mode constants (standard mode)
-    static constexpr uint32_t B_c_REG = MiotySpec::B_c_RFM69;
-    static constexpr uint32_t B_c0_REG = MiotySpec::B_c0_RFM69;
+    static constexpr uint32_t B_c_REG = TsUnbSpec::B_c_RFM69;
+    static constexpr uint32_t B_c0_REG = TsUnbSpec::B_c0_RFM69;
     
     // Carrier offset conversion from RFM69 register units to Hz
     static constexpr double carrierOffsetFromReg(int32_t offsetReg) {

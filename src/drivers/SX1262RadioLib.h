@@ -14,7 +14,7 @@ See LICENSE.md for complete license information
  * This driver wraps RadioLib's SX1262 class to provide the interface
  * expected by Fraunhofer's TS-UNB-Lib, similar to the RFM69HW driver.
  *
- * @authors open-mioty-arduino Contributors
+ * @authors tsunb-uplink-arduino contributors
  * @file SX1262RadioLib.h
  */
 
@@ -32,11 +32,11 @@ namespace Drivers {
  *
  * This class implements burst transmission using the SX1262 transceiver
  * via RadioLib. It configures the radio for FSK modulation matching
- * mioty specifications.
+ * TS-UNB specifications.
  *
  * BIT RATE PRECISION:
  * ===================
- * This driver uses the precise mioty symbol rate (2.380371 kbps) from the
+ * This driver uses the precise TS-UNB symbol rate (2.380371 kbps) from the
  * regional profile. The SX1262's bit rate register provides sufficient
  * precision to represent this rate accurately.
  * 
@@ -74,7 +74,7 @@ public:
      * @brief Constructor
      * 
      * Pins are configured at compile-time via template parameters from board configuration.
-     * All mioty parameters derived from RegionalProfile_T at compile time.
+     * All TS-UNB parameters derived from RegionalProfile_T at compile time.
      * Module is created here to ensure it exists before init().
      */
     SX1262RadioLib()
@@ -93,7 +93,7 @@ public:
     /**
      * @brief Initialize SX1262 radio
      *
-     * Configures the SX1262 for FSK modulation with mioty parameters from regional profile.
+     * Configures the SX1262 for FSK modulation with TS-UNB parameters from regional profile.
      * All parameters derived from RegionalProfile_T (no hardcoded values).
      *
      * @return 0 if OK, negative value on error
@@ -152,11 +152,11 @@ public:
         
         Serial.println("[SX1262] Step 2: radio.beginFSK()...");
         Serial.flush();
-        // Switch to FSK mode for mioty - ALL values from regional profile
+        // Switch to FSK mode for TS-UNB - ALL values from regional profile
         state = radio.beginFSK(initFreqMHz,                           // Channel A frequency
                                bitRateKbps,                           // Precise bit rate from profile
                                freqDeviationKHz,                      // Freq deviation from profile
-                               4.8,                                   // RX bandwidth (mioty: ~3 kHz)
+                               4.8,                                   // RX bandwidth (TS-UNB: ~3 kHz)
                                effectiveTxPower,                      // TX power with antenna compensation
                                16,                                    // Preamble (will disable)
                                3.0,                                   // TCXO voltage = 3.0V
@@ -202,7 +202,7 @@ public:
         
         Serial.println("[SX1262] Step 5: setDataShaping()...");
         Serial.flush();
-        // Configure for mioty - no shaping, no sync, no CRC
+        // Configure for TS-UNB - no shaping, no sync, no CRC
         state = radio.setDataShaping(RADIOLIB_SHAPING_NONE);
         if (state != RADIOLIB_ERR_NONE) {
             Serial.print("[SX1262] ERROR: setDataShaping() failed with code: ");
@@ -263,7 +263,7 @@ public:
     }
 
     /**
-     * @brief Transmit mioty radio bursts
+     * @brief Transmit TS-UNB radio bursts
      *
      * TIME-CRITICAL: No Serial.print() calls during transmission!
      * All bursts must be transmitted with precise timing.
@@ -290,7 +290,7 @@ public:
 
         // Legacy RFM69 frequency step (for compatibility with existing Phy code)
         // The Phy layer still uses RFM69 register format
-        static constexpr double RFM69_FREQ_STEP_HZ = Regional::MiotySpec::RFM69_FREQ_STEP_HZ;
+        static constexpr double RFM69_FREQ_STEP_HZ = Regional::TsUnbSpec::RFM69_FREQ_STEP_HZ;
         
         // Carrier spacing from regional profile (in Hz)
         static constexpr double CARRIER_SPACING_HZ = RegionalProfile_T::CARRIER_SPACING_HZ;

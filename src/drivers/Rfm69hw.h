@@ -203,7 +203,7 @@ public:
 		// Calculate frequency deviation from regional profile
 		// RFM69 F_DEV register = FREQ_DEVIATION_HZ / 61.03515625 Hz
 		static constexpr uint8_t F_DEV = static_cast<uint8_t>(
-			RegionalProfile_T::FREQ_DEVIATION_HZ / Regional::MiotySpec::RFM69_FREQ_STEP_HZ + 0.5f
+			RegionalProfile_T::FREQ_DEVIATION_HZ / Regional::TsUnbSpec::RFM69_FREQ_STEP_HZ + 0.5f
 		);
 		
 		// Configuration array with calculated F_DEV

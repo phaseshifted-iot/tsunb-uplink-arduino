@@ -1,6 +1,6 @@
 # Skill: Arduino Nesso N1 Platform
 
-**Scope:** Hardware and software knowledge specific to the Arduino Nesso N1 + the `open-mioty-arduino` library configuration for that board.
+**Scope:** Hardware and software knowledge specific to the Arduino Nesso N1 + the `tsunb-uplink-arduino` library configuration for that board.
 
 **Use this skill when:**
 - Writing or debugging code that targets the Arduino Nesso N1
@@ -43,7 +43,7 @@ The Nesso N1 uses **non-default SPI pins**. These are shared between the SX1262 
 | Radio CS | GPIO 23 | `LORA_CS` — direct GPIO |
 | Display CS | GPIO 17 | `LCD_CS` — direct GPIO |
 
-**Critical:** This is a **shared SPI bus**. Both devices share SCK/MISO/MOSI. You must deselect one CS before activating the other. The OpenMioty board config handles this for the radio; the display must call `display.ensureDeselected()` or equivalent after drawing.
+**Critical:** This is a **shared SPI bus**. Both devices share SCK/MISO/MOSI. You must deselect one CS before activating the other. The TsUnbUplink board config handles this for the radio; the display must call `display.ensureDeselected()` or equivalent after drawing.
 
 These pins are set in [src/platform/esp32/nesso-n1/BoardConfig.h](../../src/platform/esp32/nesso-n1/BoardConfig.h):
 
@@ -107,9 +107,9 @@ void setup() {
 
 **Why `RADIOLIB_NC` for reset?** `LORA_ENABLE` is an I/O expander pin. RadioLib's reset logic requires a direct GPIO it can toggle. Since the expander pin is accessed via the `Arduino_Nesso_N1` BSP (not raw `pinMode`/`digitalWrite` on a GPIO number), it cannot be passed to the RadioLib `Module(...)` constructor. Control the reset manually before calling `radio.begin()`.
 
-### OpenMioty Board Config Pattern
+### TsUnbUplink Board Config Pattern
 
-Inside `OpenMioty`, the board config does this automatically. The values are in [BoardConfig.h](../../src/platform/esp32/nesso-n1/BoardConfig.h):
+Inside `TsUnbUplink`, the board config does this automatically. The values are in [BoardConfig.h](../../src/platform/esp32/nesso-n1/BoardConfig.h):
 
 ```cpp
 RADIO_CS      = 23
@@ -179,9 +179,9 @@ The `Arduino_Nesso_N1` library (≥ 1.0.0) **must** be installed when:
 
 ---
 
-## 7. Display Usage with OpenMioty
+## 7. Display Usage with TsUnbUplink
 
-The display (ST7789, controlled via `NessoDisplay` which extends M5GFX) shares the SPI bus with the radio. The key rule for safe co-operation with mioty transmission:
+The display (ST7789, controlled via `NessoDisplay` which extends M5GFX) shares the SPI bus with the radio. The key rule for safe co-operation with TS-UNB transmission:
 
 ```
 BEFORE send():  update display freely
@@ -193,7 +193,7 @@ Always call `display.ensureDeselected()` (or `endWrite()`) after drawing so the 
 
 ```cpp
 display.showSending(counter);     // Last display op before TX
-miotyNode.send(data, len);        // ~1.7 s blocking TX
+node.send(data, len);        // ~1.7 s blocking TX
 display.showIdle(newCounter);     // First display op after TX
 ```
 
@@ -201,7 +201,7 @@ display.showIdle(newCounter);     // First display op after TX
 
 ## 8. ESP32 Platform Layer (Timing)
 
-The mioty PHY requires symbol timing accuracy < 20 ppm (symbol period ≈ 420 µs). The ESP32 platform achieves this via:
+The TS-UNB PHY requires symbol timing accuracy < 20 ppm (symbol period ≈ 420 µs). The ESP32 platform achieves this via:
 
 - **Clock source:** 40 MHz external crystal (`TIMER_XTAL_CLK`), not the APB clock (which has jitter)
 - **Timer divider:** 2 → 20 MHz effective clock → 50 ns per tick
@@ -228,9 +228,9 @@ Use `DeferredTaskQueue` from [ESP32Utils.h](../../src/platform/esp32/ESP32Utils.
 
 ---
 
-## 10. OpenMioty Template Aliases (Nesso N1)
+## 10. TsUnbUplink Template Aliases (Nesso N1)
 
-These are defined in [Templates.h](../../src/platform/esp32/nesso-n1/Templates.h) and re-exported from [OpenMioty.h](../../src/OpenMioty.h):
+These are defined in [Templates.h](../../src/platform/esp32/nesso-n1/Templates.h) and re-exported from [TsUnbUplink.h](../../src/TsUnbUplink.h):
 
 | Alias | Region | Frequencies | TX Power |
 |-------|--------|-------------|----------|

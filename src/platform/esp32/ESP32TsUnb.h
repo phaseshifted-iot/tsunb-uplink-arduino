@@ -14,7 +14,7 @@ See LICENSE.md for complete license information
  * This class implements the platform-specific functionality for ESP32-C6
  * including SPI communication and hardware timer for precise symbol timing.
  *
- * @authors open-mioty-arduino Contributors
+ * @authors tsunb-uplink-arduino contributors
  * @file ESP32TsUnb.h
  */
 
@@ -70,7 +70,7 @@ public:
      * @brief Calculate bit/symbol duration in microseconds
      * 
      * Derived from regional profile's SYMBOL_RATE_HZ parameter.
-     * For standard mioty mode: 2380.371 symbols/second → 420.168 microseconds
+     * For standard TS-UNB mode: 2380.371 symbols/second → 420.168 microseconds
      * 
      * This is adjusted for crystal tolerance via TIMING_OFFSET_PPM.
      */
@@ -83,7 +83,7 @@ public:
      * Creates and configures ESP32 general purpose timer for symbol timing.
      * Uses XTAL clock source (40 MHz external crystal) for maximum precision.
      * 
-     * CRITICAL: mioty requires < 20 ppm timing accuracy.
+     * CRITICAL: TS-UNB requires < 20 ppm timing accuracy.
      * XTAL provides stable 40 MHz reference directly from external crystal.
      * APB_CLK would have jitter from CPU clock variations.
      * 
@@ -296,12 +296,12 @@ public:
     }
 
     /**
-     * @brief Check if a mioty transmission is currently active
+     * @brief Check if a TS-UNB transmission is currently active
      * 
      * This flag is set at the start of transmit() and cleared at the end.
      * User code (buttons, sensors, display) should check this before
      * performing time-consuming operations to avoid interfering with
-     * critical mioty timing.
+     * critical TS-UNB timing.
      * 
      * @return true if transmission is active, false otherwise
      */
