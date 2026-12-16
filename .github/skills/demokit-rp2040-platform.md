@@ -22,7 +22,7 @@
 | Power keep-alive | 100 Ω resistor to GND | On GP15 — keeps power banks from shutting off |
 | Antenna | SMA edge-mount or coil antenna | Connector: `Connector_Coaxial:SMA_Molex_73251-2120_EdgeMount_Horizontal` |
 
-**PCB source:** [https://github.com/phaseshifted-iot/mioty-demokit](https://github.com/phaseshifted-iot/mioty-demokit)
+**PCB source:** [https://github.com/phaseshifted-iot/tsunb-demokit](https://github.com/phaseshifted-iot/tsunb-demokit)
 
 ---
 
@@ -171,7 +171,7 @@ Before implementing from scratch, study these existing implementations that use 
 | Project | URL | What it demonstrates |
 |---------|-----|---------------------|
 | TS-UNB-Lib-Pico | https://github.com/mioty-iot/TS-UNB-Lib-Pico | Official Fraunhofer TS-UNB library for Pico — RP2040 timer, SPI, and RFM69HW burst TX loop |
-| mioty-pico-endpoint | https://github.com/phaseshifted-iot/mioty-pico-endpoint | This demokit in action with the TS-UNB-Lib-Pico |
+| tsunb-pico-endpoint | https://github.com/phaseshifted-iot/tsunb-pico-endpoint | This demokit in action with the TS-UNB-Lib-Pico |
 
 The TS-UNB-Lib-Pico is the primary reference. Study its timer implementation and RFM69 FSK configuration before writing the TsUnbUplink RP2040 platform layer.
 
@@ -181,7 +181,7 @@ The TS-UNB-Lib-Pico is the primary reference. Study its timer implementation and
 
 ### Order the PCB
 
-1. Clone or download `https://github.com/phaseshifted-iot/mioty-demokit`
+1. Clone or download `https://github.com/phaseshifted-iot/tsunb-demokit`
 2. Compress the contents of `/export` into a ZIP file
 3. Upload to a PCB manufacturer (e.g., PCBWay — upload Gerber files). A 2-layer board will be detected. Default settings are acceptable.
 4. Cost: approximately a few dollars per board in small quantities
@@ -207,8 +207,8 @@ The TS-UNB-Lib-Pico is the primary reference. Study its timer implementation and
 
 ## 8. External References
 
-- [phaseshifted demokit hardware (KiCAD, Gerbers, photos)](https://github.com/phaseshifted-iot/mioty-demokit)
+- [phaseshifted demokit hardware (KiCAD, Gerbers, photos)](https://github.com/phaseshifted-iot/tsunb-demokit)
 - [TS-UNB-Lib-Pico (Fraunhofer, reference impl)](https://github.com/mioty-iot/TS-UNB-Lib-Pico)
-- [mioty-pico-endpoint (example firmware for this demokit)](https://github.com/phaseshifted-iot/mioty-pico-endpoint)
+- [tsunb-pico-endpoint (example firmware for this demokit)](https://github.com/phaseshifted-iot/tsunb-pico-endpoint)
 - [RFM69HW datasheet (HopeRF)](https://www.hoperf.com/modules/rf_transceiver/RFM69HW.html)
 - [Raspberry Pi Pico datasheet & SDK](https://www.raspberrypi.com/documentation/microcontrollers/rp2040.html)
